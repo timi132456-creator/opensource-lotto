@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로또 구매</title>
+</head>
+<body>
+    <h1>{{ round.round_no }}회차 로또 구매</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            이름: <input type="text" name="name" required>
+        </p>
+
+        <p>
+            <label>
+                <input type="radio" name="mode" value="auto" checked>
+                자동 선택
+            </label>
+            <label>
+                <input type="radio" name="mode" value="manual">
+                수동 선택
+            </label>
+        </p>
+
+        <h3>수동 번호 입력 (수동 선택 시 사용)</h3>
+        <p>
+            {% for i in "123456" %}
+                번호 {{ forloop.counter }}:
+                <input type="number" name="num{{ forloop.counter }}" min="1" max="45">
+                <br>
+            {% endfor %}
+        </p>
+
+        <button type="submit">구매하기</button>
+    </form>
+
+    <p><a href="{% url 'lotto:index' %}">메인으로 돌아가기</a></p>
+</body>
+</html>

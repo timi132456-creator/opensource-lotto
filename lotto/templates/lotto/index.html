@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로또 사이트 메인</title>
+</head>
+<body>
+    <h1>로또 사이트</h1>
+
+    {% if latest_round %}
+        <p>현재 판매 중인 회차: <strong>{{ latest_round.round_no }}회차</strong></p>
+        <p>추첨일: {{ latest_round.draw_date }}</p>
+    {% else %}
+        <p>아직 등록된 회차가 없습니다. 관리자에서 회차를 추가해 주세요.</p>
+    {% endif %}
+
+    <hr>
+
+    <ul>
+        <li><a href="{% url 'lotto:buy_ticket' %}">로또 구매하기</a></li>
+        <li><a href="{% url 'lotto:check_result' %}">당첨 결과 확인하기</a></li>
+        <li><a href="/admin/">관리자 페이지로 이동</a></li>
+    </ul>
+</body>
+</html>

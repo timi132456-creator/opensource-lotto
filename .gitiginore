@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Django DB
+db.sqlite3
+
+# Virtual environment
+venv/
+
+# VS Code settings
+.vscode/
+
+# 기타 로그
+*.log

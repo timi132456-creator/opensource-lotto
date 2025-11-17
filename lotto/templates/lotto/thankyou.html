@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>구매 완료</title>
+</head>
+<body>
+    <h1>구매 완료</h1>
+
+    <p>{{ ticket.buyer_name }}님, {{ ticket.round.round_no }}회차 로또를 구매해 주셔서 감사합니다.</p>
+    <p>선택 번호: {{ ticket.numbers }}</p>
+    <p>구매 방식: {% if ticket.is_auto %}자동{% else %}수동{% endif %}</p>
+    <p>구매 시각: {{ ticket.purchased_at }}</p>
+
+    <hr>
+    <p><a href="{% url 'lotto:index' %}">메인으로 돌아가기</a></p>
+</body>
+</html>

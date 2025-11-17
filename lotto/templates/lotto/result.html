@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>당첨 결과 확인</title>
+</head>
+<body>
+    <h1>당첨 결과 확인</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            회차 번호:
+            <input type="number" name="round_no" required>
+        </p>
+        <p>
+            내가 선택한 번호 6개
+            (예: 1, 5, 12, 23, 34, 42):
+            <input type="text" name="numbers" required>
+        </p>
+        <button type="submit">결과 확인</button>
+    </form>
+
+    {% if rank %}
+        <hr>
+        <h2>결과</h2>
+        <p>회차: {{ round.round_no }}회차</p>
+        <p>당첨 번호: {{ round.winning_numbers }} + 보너스 {{ round.bonus_number }}</p>
+        <p>내 번호: {{ numbers }}</p>
+        <p><strong>등수: {{ rank }}</strong></p>
+    {% endif %}
+
+    <p><a href="{% url 'lotto:index' %}">메인으로 돌아가기</a></p>
+</body>
+</html>
